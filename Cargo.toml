@@ -1,0 +1,11 @@
+[package]
+name = "opencode-worktrees"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "A small Rune desktop app for viewing OpenCode sessions and managing worktrees in parallel."
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "10509260641a15cb507f1118f4f743701a63437d", default-features = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
