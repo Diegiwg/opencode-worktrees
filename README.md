@@ -1,5 +1,7 @@
 # opencode-worktrees
 
+[![Release](https://github.com/Diegiwg/opencode-worktrees/actions/workflows/release.yml/badge.svg)](https://github.com/Diegiwg/opencode-worktrees/actions/workflows/release.yml)
+
 A small Rune desktop app for viewing OpenCode sessions and removing worktrees.
 It is deliberately simple: no server, no config file, no hidden state.
 
@@ -55,6 +57,13 @@ cargo test
 - `std::thread` for parallel loading; a shared `Arc<Mutex<Shared>>` holds results.
 - Rune's `setup` hook receives a `Waker`, and `poll` commits results into the view state.
 - `serde_json` parses the CLI output; no other runtime dependencies.
+
+## Releases
+
+Pushing a `v*` tag (for example `v0.1.0`) runs `.github/workflows/release.yml`.
+It builds the binary on Ubuntu, packages it as a `.tar.gz`, and publishes a
+GitHub release with generated notes. You can also start the workflow manually
+from the Actions tab.
 
 ## License
 
