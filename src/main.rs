@@ -128,7 +128,10 @@ fn load_worktrees() -> Result<Vec<Worktree>, String> {
         }
     });
 
-    let mut all = Arc::try_unwrap(found).unwrap_or_else(|a| a.lock().unwrap().clone());
+    let mut all = match Arc::try_unwrap(found) {
+        Ok(m) => m.into_inner().unwrap_or_else(|e| e.into_inner()),
+        Err(a) => a.lock().unwrap_or_else(|e| e.into_inner()).clone(),
+    };
     all.sort_by(|a, b| a.directory.cmp(&b.directory));
     all.dedup_by(|a, b| a.directory == b.directory);
     Ok(all)
@@ -285,7 +288,12 @@ fn view(s: &State, _cx: &mut Cx<State>) -> El {
                     s.selected = Some(key.clone());
                     s.confirming = false;
                 })
-                .child(text(format!("{}  {}", &wt.project_id[..wt.project_id.len().min(6)], short(&wt.directory)))
+                .child(text(format!(
+                    "{}  {:<7}  {}",
+                    &wt.project_id[..wt.project_id.len().min(6)],
+                    if wt.strategy.is_empty() { "-" } else { &wt.strategy },
+                    short(&wt.directory)
+                ))
                     .grow(1.0).truncate().font(type_::BODY).color(t.text)),
         );
     }
